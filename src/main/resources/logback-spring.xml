@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <include resource="org/springframework/boot/logging/logback/base.xml"/>
+
+    <springProperty scope="context" name="splunkToken" source="splunk.hec.token"/>
+    <springProperty scope="context" name="splunkUrl" source="splunk.hec.url"/>
+    <springProperty scope="context" name="splunkSourcetype" source="splunk.hec.sourcetype"/>
+    <springProperty scope="context" name="splunkIndex" source="splunk.hec.index"/>
+    <springProperty scope="context" name="splunkDisableCertValidation" source="splunk.hec.disableCertValidation"/>
+    
+    <appender name="splunk" class="com.splunk.logging.HttpEventCollectorLogbackAppender">
+        <url>${splunkUrl}</url>
+        <token>${splunkToken}</token>
+        <sourcetype>${splunkSourcetype}</sourcetype>
+        <index>${splunkIndex}</index>
+        <disableCertificateValidation>${splunkDisableCertValidation}</disableCertificateValidation>
+        <layout class="ch.qos.logback.classic.PatternLayout">
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </layout>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="splunk" />
+    </root>
+</configuration>
